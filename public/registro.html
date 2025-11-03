@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #e3f2fd;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .caja {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+      width: 300px;
+    }
+    input, button {
+      width: 100%;
+      margin: 6px 0;
+      padding: 8px;
+      border-radius: 5px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="caja">
+    <h2>Registro</h2>
+    <input id="nombre" placeholder="Nombre completo">
+    <input id="correo" placeholder="Correo electrónico" type="email">
+    <input id="password" placeholder="Contraseña" type="password">
+    <button onclick="registrar()">Registrar</button>
+    <p id="msg"></p>
+    <a href="login.html">Ya tienes cuenta</a>
+  </div>
+
+  <script>
+    async function registrar() {
+      const nombre = document.getElementById("nombre").value;
+      const correo = document.getElementById("correo").value;
+      const password = document.getElementById("password").value;
+
+      const res = await fetch("/registro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre, correo, password }),
+      });
+      document.getElementById("msg").innerText = await res.text();
+    }
+  </script>
+</body>
+</html>
