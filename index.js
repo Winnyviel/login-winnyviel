@@ -3,19 +3,30 @@ import pg from "pg";
 import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
 import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
 
 dotenv.config();
 
 const app = express();
 const { Pool } = pg;
 
+// 🔹 Configurar ruta absoluta (para que funcione también en Render)
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Middleware
 app.use(express.json());
 app.use(cors());
-app.use(express.static("public")); // Para servir login.html y registro.html
 
-// Conexión a PostgreSQL (Render)
+// 🔹 Servir archivos estáticos (HTML, CSS, JS) desde la carpeta public
+app.use(express.static(path.join(__dirname, "public")));
+
+// 🔹 Conexión a PostgreSQL (Render)
 const pool = new Pool({
-   connectionString: "postgresql://login_db_lm4a_user:UEeksgyXxuqTDQbAWLSJQ8x8QtRkB0SQ@dpg-d44c5dfgi27c73d8euag-a.oregon-postgres.render.com/login_db_lm4a",
+  connectionString:
+    process.env.DATABASE_URL ||
+    "postgresql://login_db_lm4a_user:UEeksgyXxuqTDQbAWLSJQ8x8QtRkB0SQ@dpg-d44c5dfgi27c73d8euag-a.oregon-postgres.render.com/login_db_lm4a",
   ssl: {
     rejectUnauthorized: false
   }
@@ -94,6 +105,7 @@ app.post("/login", async (req, res) => {
   }
 });
 
+// 🔹 Iniciar servidor
 app.listen(process.env.PORT || 3000, () => {
   console.log(`🚀 Servidor corriendo en puerto ${process.env.PORT || 3000}`);
 });
